@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yeong Gwang</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Yeong Gwang</h1>
+        <p class="subtitle">Challenge Your Mind </p>
+      </div>
+
+      <!-- Menu Section -->
+      <div class="menu-section" id="menuSection">
+        <div class="name-input-section">
+          <h2>Enter Your Name</h2>
+          <input type="text" id="playerName" placeholder="Enter your name here..." maxlength="20" />
+          <div class="name-btn-row">
+            <button class="btn btn-primary" onclick="confirmName()">OK</button>
+            <button class="btn btn-secondary" onclick="loadLeaderboard()">View Leaderboard</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-section" id="leaderboardSection" style="display: none">
+          <h3> TOP 10 LEADERBOARD</h3>
+          <ul class="leaderboard-list" id="leaderboardList"></ul>
+        </div>
+
+        <div class="rules-box" style="display: none">
+          <h2> HOW TO PLAY</h2>
+          <p>
+            <strong>Yeong Gwang</strong> is a single-player mind challenge
+            that tests your memory, reaction time, and intellect.
+          </p>
+          <h3>THE CHALLENGE:</h3> 
+          <ol>
+            <li><strong>Pattern Memory:</strong> Watch and remember the sequence of glowing boxes</li>
+            <li><strong>Repeat It:</strong> Click the boxes in the exact order they lit up</li>
+            <li><strong>Three Puzzle Types:</strong> Between rounds, solve MATH, LOGIC, or FACTS puzzles</li>
+            <li><strong>Beat The Clock:</strong> Each level gets faster—can you keep up?</li>
+            <li><strong>Build Combos:</strong> Don't make mistakes! Maintain a streak for bonus points</li>
+          </ol>
+          <h3>PUZZLE TYPES:</h3>
+          <ul>
+            <li> <strong>Math Puzzles:</strong> Arithmetic, algebra, and calculations</li>
+            <li><strong>Logic Puzzles:</strong> Reasoning, patterns, and critical thinking</li>
+            <li><strong>Facts Quiz:</strong> Knowledge-based questions across many topics</li>
+          </ul>
+          <h3>SCORING:</h3>
+          <ul>
+            <li><strong>Correct Sequence:</strong> Base points × current level</li>
+            <li><strong>Puzzle Solved:</strong> +50 points per puzzle</li>
+            <li><strong>Combo Bonus:</strong> +10 points for each consecutive level passed</li>
+            <li><strong>Speed Bonus:</strong> Extra points based on how fast you respond</li>
+          </ul>
+        </div>
+
+        <div class="difficulty-section" style="display: none">
+          <span class="difficulty-label">SELECT DIFFICULTY:</span>
+          <div class="difficulty-buttons">
+            <button class="difficulty-btn selected" onclick="setDifficulty('easy')">Easy</button>
+            <button class="difficulty-btn" onclick="setDifficulty('normal')">Normal</button>
+            <button class="difficulty-btn" onclick="setDifficulty('hard')">Hard</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="startGameBtn" onclick="startGame()" style="display: none">
+          START GAME
+        </button>
+      </div>
+
+      <!-- Game Section -->
+      <div class="game-section" id="gameSection">
+        <div class="game-stats">
+          <div class="stat-box">
+            <div class="stat-label">Level</div>
+            <div class="stat-value" id="levelDisplay">1</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Score</div>
+            <div class="stat-value" id="scoreDisplay">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Combo</div>
+            <div class="stat-value" id="comboDisplay">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Best</div>
+            <div class="stat-value" id="bestDisplay">0</div>
+          </div>
+        </div>
+
+        <div class="timer-bar">
+          <div class="timer-fill" id="timerFill"></div>
+        </div>
+
+        <div class="difficulty-info">
+          <span><strong>Difficulty:</strong> <span id="difficultyInfo">Easy</span></span>
+          <span><strong>Sequence:</strong> <span id="sequenceLengthInfo">3</span></span>
+          <span><strong>Time:</strong> <span id="timeLimitInfo">8s</span></span>
+        </div>
+
+        <div class="message-box" id="messageBox">Watch the pattern...</div>
+
+        <div class="sequence-display">
+          <div class="sequence-grid" id="sequenceGrid"></div>
+        </div>
+
+        <div class="puzzle-section" id="puzzleSection" style="display: none">
+          <div class="puzzle-title" id="puzzleTypeTitle">🎯 BONUS PUZZLE</div>
+          <div class="puzzle-counter" id="puzzleCounter">Puzzle 1 of 5</div>
+          <div class="puzzle-question" id="puzzleQuestion"></div>
+          <div id="puzzleContent"></div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="quitGame()">Quit Game</button>
+      </div>
+
+      <!-- End Game Section -->
+      <div class="end-game-section" id="endGameSection">
+        <h2>GAME OVER</h2>
+        <div class="final-score">
+          <h3>Final Score</h3>
+          <div class="final-value" id="finalScore">0</div>
+          <div class="level-info">
+            Reached Level <span id="finalLevel">1</span> out of 50+
+          </div>
+        </div>
+        <div class="combo-box" id="comboInfo"></div>
+        <button class="btn btn-primary" onclick="returnToMenu()">Play Again</button>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
